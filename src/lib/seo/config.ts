@@ -31,7 +31,15 @@ export const seoConfig = {
     telephone: "+37062824887",
     email: "vilniaustinkliniocentras@gmail.com",
   },
-  publicRoutes: ["/", "/registracija", "/apie", "/grupes", "/kontaktai"] as const,
+  publicRoutes: [
+    "/",
+    "/registracija",
+    "/apie",
+    "/grupes",
+    "/kontaktai",
+    "/naujienos",
+    "/naujienos/kaledinis-merginu-turnyras-2026",
+  ] as const,
 } as const;
 
 export { siteConfig };

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AboutClub } from "@/components/home/AboutClub";
+import { NewsSection } from "@/components/home/NewsSection";
 import { Gallery } from "@/components/home/Gallery";
 import { Hero } from "@/components/home/Hero";
 import { RegistrationCTA } from "@/components/home/RegistrationCTA";
@@ -26,6 +27,7 @@ export default function HomePage() {
       <WhyChoose />
       <RegistrationSteps />
       <AboutClub />
+      <NewsSection />
       <TrainingGroups />
       <Gallery />
       <TrainingPricing />

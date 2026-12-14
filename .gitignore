@@ -20,6 +20,9 @@
 
 # misc
 .DS_Store
+
+# News photo originals (optimized WebP in parent folder are deployed)
+public/images/news/**/source/
 *.pem
 
 # debug

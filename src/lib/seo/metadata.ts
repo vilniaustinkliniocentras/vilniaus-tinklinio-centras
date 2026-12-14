@@ -61,6 +61,7 @@ export function createPageMetadata({
   absoluteTitle = false,
   openGraphTitle,
   openGraphDescription,
+  openGraphImage,
 }: {
   title: string;
   description: string;
@@ -68,11 +69,15 @@ export function createPageMetadata({
   absoluteTitle?: boolean;
   openGraphTitle?: string;
   openGraphDescription?: string;
+  openGraphImage?: { url: string; alt: string };
 }): Metadata {
   const canonicalPath = path === "/" ? "/" : path;
   const pageUrl = `${siteConfig.url}${canonicalPath === "/" ? "" : canonicalPath}`;
   const ogTitle = openGraphTitle ?? title;
   const ogDescription = openGraphDescription ?? description;
+  const ogImages = openGraphImage
+  ? [{ url: openGraphImage.url, alt: openGraphImage.alt }]
+  : sharedOpenGraph.images;
 
   return {
     title: absoluteTitle ? { absolute: title } : title,
@@ -85,11 +90,14 @@ export function createPageMetadata({
       title: ogTitle,
       description: ogDescription,
       url: pageUrl,
+      images: ogImages,
+      type: openGraphImage ? "article" : sharedOpenGraph.type,
     },
     twitter: {
       ...sharedTwitter,
       title: ogTitle,
       description: ogDescription,
+      images: openGraphImage ? [openGraphImage.url] : sharedTwitter.images,
     },
   };
 }

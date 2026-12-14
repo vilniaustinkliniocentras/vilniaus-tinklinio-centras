@@ -29,7 +29,7 @@ export const headerNavLinks = [
   { href: "/apie", label: "Apie klubą" },
   { href: "/#treniruotes", label: "Treniruotės" },
   { href: "/grupes", label: "Komandos" },
-  { href: "/kontaktai", label: "Naujienos" },
+  { href: "/#naujienos", label: "Naujienos" },
   { href: "/#galerija", label: "Galerija" },
   { href: "/kontaktai", label: "Kontaktai" },
 ] as const;
